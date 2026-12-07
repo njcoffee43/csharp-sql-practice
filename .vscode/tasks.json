@@ -52,6 +52,16 @@
       "args": ["test", "--filter", "${input:testFilter}"],
       "group": "test",
       "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Grade my Module 06 tests",
+      "detail": "Runs tests/PixelMarket.MyTests against the real code, then against 17 planted bugs",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/tests/PixelMarket.TestGrader"],
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
     }
   ],
   "inputs": [

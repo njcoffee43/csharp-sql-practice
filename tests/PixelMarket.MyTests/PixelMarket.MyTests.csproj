@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Module 06: YOUR tests. Write xUnit tests for CartPricer and StockService here, then grade them by running
+    the tests/PixelMarket.TestGrader project. Rules: src/PixelMarket.Exercises/Module06_Testing/README.md
+  -->
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PixelMarket.Exercises\PixelMarket.Exercises.csproj" />
+    <ProjectReference Include="..\..\src\PixelMarket.Database\PixelMarket.Database.csproj" />
+    <ProjectReference Include="..\PixelMarket.TestGrader\PixelMarket.TestGrader.csproj" />
+  </ItemGroup>
+
+</Project>

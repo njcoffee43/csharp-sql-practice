@@ -33,7 +33,11 @@ public static partial class DatabaseInstaller
     }
 
     /// <summary>Drops <paramref name="database"/> if it exists, then creates it with the schema and all data.</summary>
-    public static async Task CreateAsync(string database, TextWriter? log = null)
+    /// <param name="includeProductViews">
+    /// False skips generating the 200,000 ProductViews rows (the table stays empty), which saves a few seconds
+    /// when a test suite doesn't need them.
+    /// </param>
+    public static async Task CreateAsync(string database, TextWriter? log = null, bool includeProductViews = true)
     {
         if (!SafeDatabaseName().IsMatch(database))
         {
@@ -62,8 +66,11 @@ public static partial class DatabaseInstaller
         await RunEmbeddedScriptAsync(connectionString, "01_schema.sql");
         log?.WriteLine("Loading seed data...");
         await RunEmbeddedScriptAsync(connectionString, "02_seed.sql");
-        log?.WriteLine("Generating 200,000 ProductViews rows...");
-        await RunEmbeddedScriptAsync(connectionString, "03_product_views.sql");
+        if (includeProductViews)
+        {
+            log?.WriteLine("Generating 200,000 ProductViews rows...");
+            await RunEmbeddedScriptAsync(connectionString, "03_product_views.sql");
+        }
         log?.WriteLine("Done.");
     }
 

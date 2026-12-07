@@ -1,4 +1,4 @@
-# Module 06: Capstone, a PixelMarket Web API
+# Module 07: Capstone, a PixelMarket Web API
 
 Nothing is set up for you in this one: creating the project, wiring dependency injection and writing the tests are all part of the exercise.
 

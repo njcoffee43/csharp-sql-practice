@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Module 06 grader (provided). Runs your tests in tests/PixelMarket.MyTests against the real code, then against
+    deliberately broken copies ("mutants"), and reports which bugs your tests caught.
+
+      dotnet run (project tests/PixelMarket.TestGrader), optionally followed by "cart" or "stock"
+      to grade only part A (CartPricer) or part B (StockService). See Program.cs for exact commands.
+
+    Reading Mutants.cs tells you every bug in advance. Try writing your tests from the rules first.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PixelMarket.Exercises\PixelMarket.Exercises.csproj" />
+  </ItemGroup>
+
+</Project>

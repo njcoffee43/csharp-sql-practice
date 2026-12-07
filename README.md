@@ -1,6 +1,6 @@
 # C#/SQL Practice & Refresher Project
 
-A hands-on refresher for SQL Server and data access in C#. You write raw SQL first, then ADO.NET, Dapper and EF Core code, then indexes. Every exercise comes with failing xUnit tests, and an exercise is done when its tests pass.
+A hands-on refresher for SQL Server and data access in C#. You write raw SQL first, then ADO.NET, Dapper and EF Core code, then indexes. Every exercise comes with failing xUnit tests, and an exercise is done when its tests pass. In Module 06 it flips: the code is given, and you write the xUnit tests.
 
 All the exercises use **PixelMarket**, a small online shop that sells video games. Its tables hold genres, products, customers, orders, reviews and employees, plus a 200,000-row log of product page views for the indexing module.
 
@@ -47,7 +47,7 @@ The playground also prints every SQL command EF Core sends, so you can see what 
 dotnet test
 ```
 
-On a fresh checkout, 11 tests pass: the setup checks, plus the parts of two "fix this code" exercises that already work. The other 48 fail until you solve them.
+On a fresh checkout, 11 tests in `PixelMarket.Tests` pass: the setup checks, plus the parts of two "fix this code" exercises that already work. The other 48 fail until you solve them. `PixelMarket.MyTests` holds the tests you write in Module 06, and starts with one example that passes.
 
 ## The modules
 
@@ -60,7 +60,8 @@ Work through them in order. Each folder has a README with the tasks, background 
 | 03 | [Dapper](src/PixelMarket.Exercises/Module03_Dapper/README.md) | Mapping to records, list parameters, multiple result sets, batch updates | `DapperExercises.cs` |
 | 04 | [EF Core](src/PixelMarket.Exercises/Module04_EfCore/README.md) | LINQ to SQL, projections, GroupBy, N+1 queries, adding an entity, bulk updates | `EfCoreExercises.cs` |
 | 05 | [Indexes](src/PixelMarket.Exercises/Module05_Indexes/README.md) | Execution plans, covering indexes, key order, sargable queries | 2 `.sql` files |
-| 06 | [Capstone](src/PixelMarket.Exercises/Module06_Capstone/README.md) | A small Web API that pulls it all together | A project you create |
+| 06 | [Writing tests](src/PixelMarket.Exercises/Module06_Testing/README.md) | Facts, theories, exceptions, fixtures, database integration tests, graded by mutation testing | `tests/PixelMarket.MyTests` |
+| 07 | [Capstone](src/PixelMarket.Exercises/Module07_Capstone/README.md) | A small Web API that pulls it all together | A project you create |
 
 ## Running tests
 
@@ -136,11 +137,13 @@ $env:PIXELMARKET_SQL = "Server=localhost,1433;User Id=sa;Password=<your-password
 ## Layout
 
 ```
-db/                          schema, seed data and the ProductViews generator
-src/PixelMarket.Exercises/   everything you edit, one folder per module
-src/PixelMarket.Database/    DbTool: creates and resets the databases, runs .sql files (provided)
-src/PixelMarket.Playground/  your scratch console app, pointed at the PixelMarket database
-tests/PixelMarket.Tests/     the tests, one class per module
+db/                            schema, seed data and the ProductViews generator
+src/PixelMarket.Exercises/     everything you edit, one folder per module
+src/PixelMarket.Database/      DbTool: creates and resets the databases, runs .sql files (provided)
+src/PixelMarket.Playground/    your scratch console app, pointed at the PixelMarket database
+tests/PixelMarket.Tests/       the tests, one class per module
+tests/PixelMarket.MyTests/     your own tests for Module 06
+tests/PixelMarket.TestGrader/  grades your Module 06 tests against planted bugs (provided)
 ```
 
 The project targets .NET 8. To move to a newer .NET, change `TargetFramework` in `Directory.Build.props`, and move the EF Core package to the matching major version.
