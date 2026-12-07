@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Provided tooling, not an exercise. Creates and resets the PixelMarket database.
+    The SQL scripts live in /db at the repo root and are embedded into this assembly.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PixelMarket.Database</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\db\*.sql" LogicalName="%(Filename)%(Extension)" Link="Scripts\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.1.9" />
+  </ItemGroup>
+
+</Project>

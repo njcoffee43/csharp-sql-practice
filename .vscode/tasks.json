@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Reset playground database",
+      "detail": "Drops and recreates the PixelMarket database you explore in VS Code",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "src/PixelMarket.Database", "--", "reset"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run all tests",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Run tests matching...",
+      "detail": "For example Module02, Q07 or E03",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "--filter", "${input:testFilter}"],
+      "group": "test",
+      "problemMatcher": "$msCompile"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "testFilter",
+      "type": "promptString",
+      "description": "Part of a test name: a module (Module03), an exercise (Q07, A05, E03) or anything else",
+      "default": "Module01"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3FA1C1E8-72BD-4011-9DED-04DF6CDEAD41}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PixelMarket.Exercises", "src\PixelMarket.Exercises\PixelMarket.Exercises.csproj", "{3A15D386-2502-4CDB-B5B0-0AAC178ACC1E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PixelMarket.Database", "src\PixelMarket.Database\PixelMarket.Database.csproj", "{11A29A44-C35D-4D88-9FB9-546E0B7B9F13}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{410D04D8-634D-40CE-A0CA-77D26692C74D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PixelMarket.Tests", "tests\PixelMarket.Tests\PixelMarket.Tests.csproj", "{864AE136-A743-4471-B7FE-8FC528535DA4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3A15D386-2502-4CDB-B5B0-0AAC178ACC1E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A15D386-2502-4CDB-B5B0-0AAC178ACC1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A15D386-2502-4CDB-B5B0-0AAC178ACC1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A15D386-2502-4CDB-B5B0-0AAC178ACC1E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11A29A44-C35D-4D88-9FB9-546E0B7B9F13}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11A29A44-C35D-4D88-9FB9-546E0B7B9F13}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11A29A44-C35D-4D88-9FB9-546E0B7B9F13}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11A29A44-C35D-4D88-9FB9-546E0B7B9F13}.Release|Any CPU.Build.0 = Release|Any CPU
+		{864AE136-A743-4471-B7FE-8FC528535DA4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{864AE136-A743-4471-B7FE-8FC528535DA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{864AE136-A743-4471-B7FE-8FC528535DA4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{864AE136-A743-4471-B7FE-8FC528535DA4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3A15D386-2502-4CDB-B5B0-0AAC178ACC1E} = {3FA1C1E8-72BD-4011-9DED-04DF6CDEAD41}
+		{11A29A44-C35D-4D88-9FB9-546E0B7B9F13} = {3FA1C1E8-72BD-4011-9DED-04DF6CDEAD41}
+		{864AE136-A743-4471-B7FE-8FC528535DA4} = {410D04D8-634D-40CE-A0CA-77D26692C74D}
+	EndGlobalSection
+EndGlobal
