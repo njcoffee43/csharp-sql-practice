@@ -17,7 +17,7 @@ dotnet test --filter Module05
 
 Try the queries in the playground database (`PixelMarket`) before you run the tests:
 
-- Recent versions of VS Code's SQL Server (mssql) extension can show the estimated and actual plan from the query editor.
+- In SSMS, open a query on `PixelMarket` and press **Ctrl+L** for the estimated plan, or turn on **Include Actual Execution Plan** (Ctrl+M) and run the query with F5. Hover over an operator to see its details, such as Seek Predicates.
 - One method that works in any tool: run `SET STATISTICS IO ON;` before a query, then read the **logical reads** in the Messages output. Fewer is better. Compare the number before and after your index.
 - To experiment, create indexes in the playground and drop them with `DROP INDEX IX_Name ON dbo.ProductViews;`, or rerun `dotnet run --project src/PixelMarket.Database -- reset`.
 

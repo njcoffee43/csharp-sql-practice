@@ -2,14 +2,5 @@
   "dotnet.defaultSolution": "CSharpSqlPractice.sln",
   "files.associations": {
     "*.sql": "sql"
-  },
-  "mssql.connections": [
-    {
-      "profileName": "PixelMarket (LocalDB)",
-      "server": "(localdb)\MSSQLLocalDB",
-      "database": "PixelMarket",
-      "authenticationType": "Integrated",
-      "trustServerCertificate": true
-    }
-  ]
+  }
 }

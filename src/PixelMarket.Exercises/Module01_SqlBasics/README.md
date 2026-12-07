@@ -9,10 +9,10 @@ dotnet test --filter Module01
 ## Working in VS Code
 
 1. Run `dotnet run --project src/PixelMarket.Database` once to create the playground database.
-2. Open the **SQL Server** sidebar and connect with the **PixelMarket (LocalDB)** profile.
-3. Open an exercise file, choose that connection, and run it with **Ctrl+Shift+E**. Select part of the file to run only that part.
+2. Open an exercise file, write a query under the comment, and press **Ctrl+Shift+B**. It runs the whole file against the playground and prints the results in the terminal panel.
+3. To explore the data, make a scratch file such as `scratch.sql` anywhere in the project, and run it the same way. Keep exploring queries out of the exercise files, because the test checks the last result the file returns.
 
-Try your query in the playground until the rows look right, then run its test.
+Try your query until the rows look right, then run its test. (If you'd rather use the SQL Server extension, see the main README.)
 
 ## The exercises
 

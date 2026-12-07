@@ -11,6 +11,7 @@ All the exercises use **PixelMarket**, a small online shop that sells video game
 | .NET 8 SDK or newer | `dotnet --list-sdks` | |
 | SQL Server LocalDB | `sqllocaldb info` | Should list `MSSQLLocalDB`. It's installed with Visual Studio, or on its own with SQL Server Express. |
 | VS Code | | Open the folder and accept the recommended extensions: **C# Dev Kit** and **SQL Server (mssql)**. |
+| SQL Server Management Studio | | Optional, free. For browsing the database: `winget install Microsoft.SQLServerManagementStudio.22` |
 
 ## Getting started
 
@@ -18,7 +19,29 @@ All the exercises use **PixelMarket**, a small online shop that sells video game
 dotnet run --project src/PixelMarket.Database
 ```
 
-That creates the `PixelMarket` database on LocalDB. It's your playground: connect to it from VS Code with the **PixelMarket (LocalDB)** connection in the SQL Server sidebar, and run any query you like.
+That creates the `PixelMarket` database on LocalDB. It's your playground for trying queries.
+
+To run SQL against it, open any `.sql` file in VS Code and press **Ctrl+Shift+B**. The results print in the terminal panel. That's the same as running:
+
+```powershell
+dotnet run --project src/PixelMarket.Database -- query path/to/file.sql
+```
+
+To browse the tables and watch data change, use **SQL Server Management Studio (SSMS)**, Microsoft's free database tool. See [Looking at the database](#looking-at-the-database) below.
+
+## Seeing your C# change the database
+
+The tests use their own database (`PixelMarket_Tests`) and put its data back after every test, so you never see their changes. To watch your own code work:
+
+1. Open [`src/PixelMarket.Playground/Program.cs`](src/PixelMarket.Playground/Program.cs). It's a scratch console app pointed at the `PixelMarket` database.
+2. Uncomment an example once you've finished that exercise (or write your own code), then run it with **Terminal → Run Task → Run playground**, or:
+   ```powershell
+   dotnet run --project src/PixelMarket.Playground
+   ```
+3. Refresh the table in SSMS and look at what changed.
+4. Put the data back with **Run Task → Reload playground seed data**, or `dotnet run --project src/PixelMarket.Database -- reseed`.
+
+The playground also prints every SQL command EF Core sends, so you can see what your LINQ turned into.
 
 ```powershell
 dotnet test
@@ -70,6 +93,38 @@ The filter matches any part of a test's name, so it can be a module (`Module03`)
 
 The scripts are in [`db/`](db): `01_schema.sql`, `02_seed.sql` and `03_product_views.sql`.
 
+## Looking at the database
+
+### SSMS (recommended)
+
+1. Open **SQL Server Management Studio**. In the **Connect to Server** window, use:
+   - **Server name:** `(localdb)\MSSQLLocalDB`
+   - **Authentication:** Windows Authentication
+   - **Trust server certificate:** checked (on the Encryption or Security setting, if shown)
+2. In **Object Explorer**, expand **Databases → PixelMarket → Tables**.
+3. Right-click a table → **Select Top 1000 Rows** to see its data. **New Query** (toolbar) opens an editor; **F5** runs it.
+4. In Module 05, **Display Estimated Execution Plan** (Ctrl+L) and **Include Actual Execution Plan** (Ctrl+M) draw the plans the tests check.
+
+`PixelMarket_Tests` shows up there too. It's rebuilt on every test run, so don't keep anything in it.
+
+### The SQL Server extension in VS Code
+
+This is optional; Ctrl+Shift+B and SSMS cover the same ground. In the SQL Server sidebar, choose **Add connection** and enter:
+
+| Field | Value |
+|---|---|
+| Server name | `(localdb)\MSSQLLocalDB` |
+| Authentication type | Windows Authentication |
+| Database name | `PixelMarket` |
+| Trust server certificate | checked |
+
+Some versions of the extension can't start LocalDB, and fail with "error: 50 ... SQL Server process failed to start" even when LocalDB works everywhere else. If that happens:
+
+1. Run `sqllocaldb info MSSQLLocalDB` and copy the **Instance pipe name** (it starts with `np:\\.\pipe\LOCALDB#`). If the state is Stopped, run `sqllocaldb start MSSQLLocalDB` first.
+2. Use that pipe name as the server name.
+
+The pipe name changes whenever LocalDB restarts, so repeat these steps when the connection stops working.
+
 ## Using a different SQL Server
 
 LocalDB is the default. To use Docker or a full SQL Server instead, set `PIXELMARKET_SQL` to a connection string without a database name:
@@ -83,7 +138,8 @@ $env:PIXELMARKET_SQL = "Server=localhost,1433;User Id=sa;Password=<your-password
 ```
 db/                          schema, seed data and the ProductViews generator
 src/PixelMarket.Exercises/   everything you edit, one folder per module
-src/PixelMarket.Database/    DbTool: creates and resets the databases (provided)
+src/PixelMarket.Database/    DbTool: creates and resets the databases, runs .sql files (provided)
+src/PixelMarket.Playground/  your scratch console app, pointed at the PixelMarket database
 tests/PixelMarket.Tests/     the tests, one class per module
 ```
 

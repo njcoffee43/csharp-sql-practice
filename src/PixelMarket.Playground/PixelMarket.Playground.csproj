@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Your scratchpad: run your own C# against the PixelMarket playground database, then look at the
+    result in SSMS. Edit Program.cs freely; no test depends on this project.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PixelMarket.Exercises\PixelMarket.Exercises.csproj" />
+    <ProjectReference Include="..\PixelMarket.Database\PixelMarket.Database.csproj" />
+  </ItemGroup>
+
+</Project>

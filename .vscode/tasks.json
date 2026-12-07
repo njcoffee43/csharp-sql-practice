@@ -2,6 +2,33 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Run this SQL file on PixelMarket",
+      "detail": "Runs the open .sql file against the playground database and prints the results (Ctrl+Shift+B)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/src/PixelMarket.Database", "--", "query", "${file}"],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true, "showReuseMessage": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run playground",
+      "detail": "Runs src/PixelMarket.Playground/Program.cs against the PixelMarket database",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/src/PixelMarket.Playground"],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Reload playground seed data",
+      "detail": "Puts PixelMarket's data back to the original seed, keeping any indexes you added",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}/src/PixelMarket.Database", "--", "reseed"],
+      "problemMatcher": []
+    },
+    {
       "label": "Reset playground database",
       "detail": "Drops and recreates the PixelMarket database you explore in VS Code",
       "type": "process",
