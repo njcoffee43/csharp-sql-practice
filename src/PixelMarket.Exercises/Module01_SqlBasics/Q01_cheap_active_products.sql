@@ -9,3 +9,9 @@
   Check it: dotnet test --filter Q01
 */
 
+
+SELECT p.Name, p.Price
+FROM dbo.Products AS p
+WHERE p.IsDiscontinued = 0
+  AND p.Price < 20.00
+ORDER BY p.Price, p.Name;

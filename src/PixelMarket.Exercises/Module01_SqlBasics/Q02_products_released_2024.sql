@@ -9,3 +9,11 @@
   Check it: dotnet test --filter Q02
 */
 
+
+SELECT p.Name AS ProductName, g.Name AS GenreName, p.ReleaseDate
+FROM dbo.Products AS p
+INNER JOIN dbo.Genres AS g
+    ON g.GenreId = p.GenreId
+WHERE p.ReleaseDate >= '2024-01-01'
+  AND p.ReleaseDate <  '2025-01-01'
+ORDER BY p.ReleaseDate;
